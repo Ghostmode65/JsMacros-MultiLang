@@ -23,7 +23,7 @@ public final class PythonExtension implements LanguageExtension, LibraryExtensio
     private PythonLanguageDefinition graalpy;
 
     @Override public String getExtensionName() { return "graalpy"; }
-    @Override public String maxCoreVersion() { return "@RUBY_MAX_CORE_VERSION@"; }
+    public String maxCoreVersion() { return "@RUBY_MAX_CORE_VERSION@"; }
 
     @Override
     public void init(Core<?, ?> runner) {

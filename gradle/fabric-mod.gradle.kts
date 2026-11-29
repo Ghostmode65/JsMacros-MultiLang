@@ -60,7 +60,7 @@ tasks.named<Jar>("jar") {
 tasks.named<Jar>("shadowJar") {
     archiveClassifier.set("")
     from(prepareAdapterMetadata)
-    if (targetName != "community") {
+    if (!targetName.startsWith("community")) {
         val compileClasspath = configurations.getByName("compileClasspath")
         from(provider { zipTree(compileClasspath.files.single { it.name.startsWith("luaj-jse-") }) }) {
             include("org/luaj/vm2/lib/jse/CoerceJavaToLua.class")
@@ -107,3 +107,4 @@ tasks.register<Exec>("verifyFabricMod") {
 }
 
 tasks.named("check") { dependsOn("verifyFabricMod") }
+

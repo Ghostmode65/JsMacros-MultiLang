@@ -20,7 +20,6 @@ public final class RubyProvider implements LanguageExtension, LibraryExtension {
         return "jruby";
     }
 
-    @Override
     public String maxCoreVersion() {
         return "@RUBY_MAX_CORE_VERSION@";
     }

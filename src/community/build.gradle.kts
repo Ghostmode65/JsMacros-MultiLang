@@ -8,7 +8,7 @@ plugins {
 }
 
 val workspace = rootProject.projectDir.parentFile
-val coreJar = workspace.resolve("compile-jars/jsmacrosce-1.21.8-fabric-2.0.0-dev-6ad1f0a.jar")
+val coreJar = workspace.resolve("compile-jars/jsmacrosce-1.21.8-fabric-2.3.0.jar")
 val luajVersion = rootProject.property("luaj_version") as String
 val jrubyVersion = rootProject.property("jruby_version") as String
 val graalVersion = rootProject.property("graal_version") as String
