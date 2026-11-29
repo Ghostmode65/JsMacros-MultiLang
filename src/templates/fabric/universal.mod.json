@@ -6,6 +6,7 @@
   "icon": "logo.png",
   "description": "Shared Lua, Python, and Ruby engines for JsMacros Legacy, Community, and Reloaded",
   "environment": "client",
+  "entrypoints": {"preLaunch": ["org.jsmacros.multilang.shared.GraalRuntimeCompatibility::initialize"]},
   "jars": [
 @jars@
   ],

@@ -276,7 +276,9 @@ fun prepareRuntime(edition: String) = tasks.register(if (edition == "all") "prep
                 val entrypoints = original["entrypoints"] as Map<String, List<String>>
                 entrypoints.getValue("jsmacros").filter { providerForEdition(it, edition) }
             }
-            json["entrypoints"] = mapOf("jsmacros" to reloaded)
+            val entrypoints = mutableMapOf<String, Any>("jsmacros" to reloaded)
+            if (edition == "python") entrypoints["preLaunch"] = listOf("org.jsmacros.multilang.shared.GraalRuntimeCompatibility::initialize")
+            json["entrypoints"] = entrypoints
             json["name"] = "JsMacros ${edition.replaceFirstChar { it.uppercase() }}"
             json["description"] = "${edition.replaceFirstChar { it.uppercase() }} for JsMacros Legacy, Community, and Reloaded"
             JsonOutput.toJson(json)
