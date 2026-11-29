@@ -4,7 +4,7 @@ Lua, Python and Ruby all packed into one.
 Jsmacros Compatibility 
 Edition | Verisons
 |-------|--------|
-Legacy  | 1.8.9 - 1.21.1
+Legacy  | 1.20.1 - 1.21.1
 Community | 1.21.5 - 26.x
 Reloaded | 26.x
 
